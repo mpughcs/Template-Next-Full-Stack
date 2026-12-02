@@ -237,7 +237,7 @@ function FakeArtistSite({
             {/* Main page content (understated mock copy) */}
             <div className="min-w-0">
 
-              <h3 className="mt-2 text-sm font-semibold leading-snug text-text-primary">
+              <h3 className="mt-2 text-2xl font-semibold leading-snug text-text-primary">
                 If your work is getting press, you should know!
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-text-tertiary">
@@ -420,7 +420,7 @@ export function Hero() {
         <ClippingsWidgetDemo />
       </div>
 
-   
+
 
     </Container>
   )

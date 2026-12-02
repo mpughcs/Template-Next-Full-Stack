@@ -1,0 +1,141 @@
+[debug] [2026-12-02T21:04:15.186Z] ----------------------------------------------------------------------
+[debug] [2026-12-02T21:04:15.188Z] Command:       /Users/maxpugh/.nvm/versions/node/v22.11.0/bin/node /Users/maxpugh/.nvm/versions/node/v22.11.0/bin/firebase emulators:start --only functions
+[debug] [2026-12-02T21:04:15.188Z] CLI Version:   15.9.1
+[debug] [2026-12-02T21:04:15.188Z] Platform:      darwin
+[debug] [2026-12-02T21:04:15.188Z] Node Version:  v22.11.0
+[debug] [2026-12-02T21:04:15.188Z] Time:          Wed Dec 02 2026 13:04:15 GMT-0800 (Pacific Standard Time)
+[debug] [2026-12-02T21:04:15.189Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-02T21:04:15.878Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-02T21:04:15.878Z] > authorizing via signed-in user (maxgpugh01@gmail.com)
+[info] i  emulators: Starting emulators: functions {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: functions"}}
+[debug] [2026-12-02T21:04:16.126Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-02T21:04:16.127Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000},{"address":"::1","family":"IPv6","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-12-02T21:04:16.129Z] Write emulator hub locator at /var/folders/cg/6v3ts4191zl4hny5njng5zsc0000gn/T/hub-clippingsmvp.json
+[debug] [2026-12-02T21:04:16.377Z] [functions] Functions Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-02T21:04:16.377Z] [eventarc] Eventarc Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-02T21:04:16.377Z] [tasks] Cloud Tasks Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-02T21:04:16.378Z] late-assigned ports for functions and eventarc emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000},{"address":"::1","family":"IPv6","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"functions":[{"address":"127.0.0.1","family":"IPv4","port":5001}],"eventarc":[{"address":"127.0.0.1","family":"IPv4","port":9299}],"tasks":[{"address":"127.0.0.1","family":"IPv4","port":9499}]},"metadata":{"message":"late-assigned ports for functions and eventarc emulators"}}
+[warn] ⚠  functions: The following emulators are not running, calls to these services from the Functions emulator will affect production: apphosting, auth, firestore, database, hosting, pubsub, storage, dataconnect {"metadata":{"emulator":{"name":"functions"},"message":"The following emulators are not running, calls to these services from the Functions emulator will affect production: \u001b[1mapphosting, auth, firestore, database, hosting, pubsub, storage, dataconnect\u001b[22m"}}
+[warn] ⚠  functions: Application Default Credentials detected. Non-emulated services will access production using these credentials. Be careful! {"metadata":{"emulator":{"name":"functions"},"message":"Application Default Credentials detected. Non-emulated services will access production using these credentials. Be careful!"}}
+[debug] [2026-12-02T21:04:16.382Z] Checked if tokens are valid: true, expires at: 1796247929438
+[debug] [2026-12-02T21:04:16.382Z] Checked if tokens are valid: true, expires at: 1796247929438
+[debug] [2026-12-02T21:04:16.382Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/clippingsmvp/adminSdkConfig [none]
+[debug] [2026-12-02T21:04:16.641Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/clippingsmvp/adminSdkConfig 200
+[debug] [2026-12-02T21:04:16.641Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/clippingsmvp/adminSdkConfig {"projectId":"clippingsmvp","storageBucket":"clippingsmvp.firebasestorage.app"}
+[info] i  functions: Watching "/Users/maxpugh/Documents/CodingProjects/clippings/functions" for Cloud Functions... {"metadata":{"emulator":{"name":"functions"},"message":"Watching \"/Users/maxpugh/Documents/CodingProjects/clippings/functions\" for Cloud Functions..."}}
+[debug] [2026-12-02T21:04:16.677Z] Validating nodejs source
+[warn] ⚠  functions: package.json indicates an outdated version of firebase-functions. Please upgrade using npm install --save firebase-functions@latest in your functions directory. 
+[debug] [2026-12-02T21:04:17.250Z] > [functions] package.json contents: {
+  "name": "functions",
+  "description": "Cloud Functions for Firebase",
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint .",
+    "serve": "npm run build && firebase emulators:start --only functions",
+    "shell": "firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "24"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "firebase-admin": "^13.6.0",
+    "firebase-functions": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "eslint": "^8.15.0",
+    "eslint-config-google": "^0.14.0",
+    "firebase-functions-test": "^3.4.1",
+    "typescript": "^5.8.0"
+  },
+  "private": true
+}
+[debug] [2026-12-02T21:04:17.250Z] Building nodejs source
+[debug] [2026-12-02T21:04:17.250Z] Failed to find version of module node: reached end of search path /Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules
+[warn] ⚠  functions: Your requested "node" version "24" doesn't match your global version "22". Using node@22 from host. 
+[info] i  functions: Loaded environment variables from .env.local. 
+[debug] [2026-12-02T21:04:17.253Z] Could not find functions.yaml. Must use http discovery
+[debug] [2026-12-02T21:04:17.258Z] Found firebase-functions binary at '/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/.bin/firebase-functions'
+[info] Serving at port 8608
+
+[error] (node:57580) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+[debug] [2026-12-02T21:04:17.708Z] Got response from /__/functions.yaml {"endpoints":{"receiveSelectedArtist":{"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":10,"ingressSettings":null,"concurrency":null,"serviceAccountEmail":null,"vpc":null,"platform":"gcfv2","labels":{},"callableTrigger":{},"entryPoint":"receiveSelectedArtist"}},"specVersion":"v1alpha1","requiredAPIs":[],"extensions":{}}
+[debug] [2026-12-02T21:04:19.128Z] [work-queue] {"queuedWork":["/clippingsmvp/us-central1/receiveSelectedArtist-2026-12-02T21:04:19.128Z"],"queueLength":1,"runningWork":[],"workRunningCount":0}
+[debug] [2026-12-02T21:04:19.129Z] [work-queue] {"queuedWork":[],"queueLength":0,"runningWork":["/clippingsmvp/us-central1/receiveSelectedArtist-2026-12-02T21:04:19.128Z"],"workRunningCount":1}
+[debug] [2026-12-02T21:04:19.132Z] [work-queue] {"queuedWork":[],"queueLength":0,"runningWork":[],"workRunningCount":0}
+[info] ✔  functions: Loaded functions definitions from source: receiveSelectedArtist. {"metadata":{"emulator":{"name":"functions"},"message":"Loaded functions definitions from source: receiveSelectedArtist."}}
+[info] ✔  functions[us-central1-receiveSelectedArtist]: http function initialized (http://127.0.0.1:5001/clippingsmvp/us-central1/receiveSelectedArtist). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/clippingsmvp/us-central1/receiveSelectedArtist)."}}
+[debug] [2026-12-02T21:04:21.745Z] Could not find VSCode notification endpoint: FetchError: request to http://localhost:40001/vscode/notify failed, reason: . If you are not running the Firebase Data Connect VSCode extension, this is expected and not an issue.
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+│ i  View Emulator UI at http://127.0.0.1:4000/               │
+└─────────────────────────────────────────────────────────────┘
+
+┌───────────┬────────────────┬─────────────────────────────────┐
+│ Emulator  │ Host:Port      │ View in Emulator UI             │
+├───────────┼────────────────┼─────────────────────────────────┤
+│ Functions │ 127.0.0.1:5001 │ http://127.0.0.1:4000/functions │
+└───────────┴────────────────┴─────────────────────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4400
+  Other reserved ports: 4500
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 
+[debug] [2026-12-02T21:04:25.517Z] [work-queue] {"queuedWork":["/clippingsmvp/us-central1/receiveSelectedArtist-2026-12-02T21:04:25.517Z"],"queueLength":1,"runningWork":[],"workRunningCount":0}
+[debug] [2026-12-02T21:04:25.518Z] [work-queue] {"queuedWork":[],"queueLength":0,"runningWork":["/clippingsmvp/us-central1/receiveSelectedArtist-2026-12-02T21:04:25.517Z"],"workRunningCount":1}
+[debug] [2026-12-02T21:04:25.519Z] Accepted request OPTIONS /clippingsmvp/us-central1/receiveSelectedArtist --> us-central1-receiveSelectedArtist
+[debug] [2026-12-02T21:04:25.520Z] [functions] Runtime ready! Sending request! {"metadata":{"emulator":{"name":"functions"},"message":"[functions] Runtime ready! Sending request!"}}
+[debug] [2026-12-02T21:04:25.522Z] [functions] Got req.url=/clippingsmvp/us-central1/receiveSelectedArtist, mapping to path=/ {"metadata":{"emulator":{"name":"functions"},"message":"[functions] Got req.url=/clippingsmvp/us-central1/receiveSelectedArtist, mapping to path=/"}}
+[info] i  functions: Loaded environment variables from .env.local. 
+[debug] [2026-12-02T21:04:25.536Z] [worker-pool] addWorker(us-central1-receiveSelectedArtist) {"metadata":{"emulator":{"name":"functions"},"message":"[worker-pool] addWorker(us-central1-receiveSelectedArtist)"}}
+[debug] [2026-12-02T21:04:25.537Z] [worker-pool] Adding worker with key us-central1-receiveSelectedArtist, total=1 {"metadata":{"emulator":{"name":"functions"},"message":"[worker-pool] Adding worker with key us-central1-receiveSelectedArtist, total=1"}}
+[info] >  (node:57670) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead. {"user":"(node:57670) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.","metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"\u001b[90m> \u001b[39m (node:57670) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead."}}
+[info] >  (Use `node --trace-deprecation ...` to show where the warning was created) {"user":"(Use `node --trace-deprecation ...` to show where the warning was created)","metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"\u001b[90m> \u001b[39m (Use `node --trace-deprecation ...` to show where the warning was created)"}}
+[debug] [2026-12-02T21:04:25.893Z] [runtime-status] [57670] Resolved module firebase-admin {"declared":true,"installed":true,"version":"13.6.0","resolution":"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-admin/lib/index.js"} {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[runtime-status] [57670] Resolved module firebase-admin {\"declared\":true,\"installed\":true,\"version\":\"13.6.0\",\"resolution\":\"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-admin/lib/index.js\"}"}}
+[debug] [2026-12-02T21:04:25.893Z] [runtime-status] [57670] Resolved module firebase-functions {"declared":true,"installed":true,"version":"7.0.5","resolution":"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-functions/lib/v2/index.js"} {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[runtime-status] [57670] Resolved module firebase-functions {\"declared\":true,\"installed\":true,\"version\":\"7.0.5\",\"resolution\":\"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-functions/lib/v2/index.js\"}"}}
+[debug] [2026-12-02T21:04:25.893Z] [runtime-status] [57670] Outgoing network have been stubbed. [{"name":"http","status":"mocked"},{"name":"http","status":"mocked"},{"name":"https","status":"mocked"},{"name":"https","status":"mocked"},{"name":"net","status":"mocked"}] {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[runtime-status] [57670] Outgoing network have been stubbed. [{\"name\":\"http\",\"status\":\"mocked\"},{\"name\":\"http\",\"status\":\"mocked\"},{\"name\":\"https\",\"status\":\"mocked\"},{\"name\":\"https\",\"status\":\"mocked\"},{\"name\":\"net\",\"status\":\"mocked\"}]"}}
+[debug] [2026-12-02T21:04:25.894Z] [runtime-status] [57670] Resolved module firebase-functions {"declared":true,"installed":true,"version":"7.0.5","resolution":"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-functions/lib/v2/index.js"} {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[runtime-status] [57670] Resolved module firebase-functions {\"declared\":true,\"installed\":true,\"version\":\"7.0.5\",\"resolution\":\"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-functions/lib/v2/index.js\"}"}}
+[debug] [2026-12-02T21:04:25.894Z] [runtime-status] [57670] Detected firebase-functions v7+, skipping legacy stubs. {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[runtime-status] [57670] Detected firebase-functions v7+, skipping legacy stubs."}}
+[debug] [2026-12-02T21:04:25.894Z] [runtime-status] [57670] Resolved module firebase-admin {"declared":true,"installed":true,"version":"13.6.0","resolution":"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-admin/lib/index.js"} {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[runtime-status] [57670] Resolved module firebase-admin {\"declared\":true,\"installed\":true,\"version\":\"13.6.0\",\"resolution\":\"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-admin/lib/index.js\"}"}}
+[debug] [2026-12-02T21:04:25.917Z] [runtime-status] [57670] Resolved module firebase-functions {"declared":true,"installed":true,"version":"7.0.5","resolution":"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-functions/lib/v2/index.js"} {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[runtime-status] [57670] Resolved module firebase-functions {\"declared\":true,\"installed\":true,\"version\":\"7.0.5\",\"resolution\":\"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-functions/lib/v2/index.js\"}"}}
+[debug] [2026-12-02T21:04:26.005Z] [runtime-status] [57670] firebase-admin has been stubbed. {"adminResolution":{"declared":true,"installed":true,"version":"13.6.0","resolution":"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-admin/lib/index.js"}} {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[runtime-status] [57670] firebase-admin has been stubbed. {\"adminResolution\":{\"declared\":true,\"installed\":true,\"version\":\"13.6.0\",\"resolution\":\"/Users/maxpugh/Documents/CodingProjects/clippings/functions/node_modules/firebase-admin/lib/index.js\"}}"}}
+[debug] [2026-12-02T21:04:26.029Z] [runtime-status] [57670] Functions runtime initialized. {"cwd":"/Users/maxpugh/Documents/CodingProjects/clippings/functions","node_version":"22.11.0"} {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[runtime-status] [57670] Functions runtime initialized. {\"cwd\":\"/Users/maxpugh/Documents/CodingProjects/clippings/functions\",\"node_version\":\"22.11.0\"}"}}
+[debug] [2026-12-02T21:04:26.029Z] [runtime-status] [57670] Listening to port: /var/folders/cg/6v3ts4191zl4hny5njng5zsc0000gn/T/fire_emu_19ac04202b42a28e.sock {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[runtime-status] [57670] Listening to port: /var/folders/cg/6v3ts4191zl4hny5njng5zsc0000gn/T/fire_emu_19ac04202b42a28e.sock"}}
+[debug] [2026-12-02T21:04:26.047Z] [worker-us-central1-receiveSelectedArtist-27235651-36c1-43bf-ba34-ad88256eb7db]: IDLE {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[worker-us-central1-receiveSelectedArtist-27235651-36c1-43bf-ba34-ad88256eb7db]: IDLE"}}
+[debug] [2026-12-02T21:04:26.048Z] [worker-pool] submitRequest(triggerId=us-central1-receiveSelectedArtist) {"metadata":{"emulator":{"name":"functions"},"message":"[worker-pool] submitRequest(triggerId=us-central1-receiveSelectedArtist)"}}
+[info] i  functions: Beginning execution of "us-central1-receiveSelectedArtist" {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"Beginning execution of \"us-central1-receiveSelectedArtist\""}}
+[debug] [2026-12-02T21:04:26.048Z] [worker-us-central1-receiveSelectedArtist-27235651-36c1-43bf-ba34-ad88256eb7db]: BUSY {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[worker-us-central1-receiveSelectedArtist-27235651-36c1-43bf-ba34-ad88256eb7db]: BUSY"}}
+[debug] [2026-12-02T21:04:26.050Z] Finishing up request with event=pause {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"Finishing up request with event=pause"}}
+[info] i  functions: Finished "us-central1-receiveSelectedArtist" in 2.213208ms {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"Finished \"us-central1-receiveSelectedArtist\" in 2.213208ms"}}
+[debug] [2026-12-02T21:04:26.050Z] [worker-us-central1-receiveSelectedArtist-27235651-36c1-43bf-ba34-ad88256eb7db]: IDLE {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[worker-us-central1-receiveSelectedArtist-27235651-36c1-43bf-ba34-ad88256eb7db]: IDLE"}}
+[debug] [2026-12-02T21:04:26.050Z] Finishing up request with event=finish {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"Finishing up request with event=finish"}}
+[debug] [2026-12-02T21:04:26.050Z] Finishing up request with event=close {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"Finishing up request with event=close"}}
+[debug] [2026-12-02T21:04:26.050Z] [work-queue] {"queuedWork":[],"queueLength":0,"runningWork":[],"workRunningCount":0}
+[debug] [2026-12-02T21:04:26.053Z] [work-queue] {"queuedWork":["/clippingsmvp/us-central1/receiveSelectedArtist-2026-12-02T21:04:26.053Z"],"queueLength":1,"runningWork":[],"workRunningCount":0}
+[debug] [2026-12-02T21:04:26.053Z] [work-queue] {"queuedWork":[],"queueLength":0,"runningWork":["/clippingsmvp/us-central1/receiveSelectedArtist-2026-12-02T21:04:26.053Z"],"workRunningCount":1}
+[debug] [2026-12-02T21:04:26.054Z] Accepted request POST /clippingsmvp/us-central1/receiveSelectedArtist --> us-central1-receiveSelectedArtist
+[debug] [2026-12-02T21:04:26.054Z] [functions] Runtime ready! Sending request! {"metadata":{"emulator":{"name":"functions"},"message":"[functions] Runtime ready! Sending request!"}}
+[debug] [2026-12-02T21:04:26.054Z] [functions] Got req.url=/clippingsmvp/us-central1/receiveSelectedArtist, mapping to path=/ {"metadata":{"emulator":{"name":"functions"},"message":"[functions] Got req.url=/clippingsmvp/us-central1/receiveSelectedArtist, mapping to path=/"}}
+[debug] [2026-12-02T21:04:26.054Z] [worker-pool] submitRequest(triggerId=us-central1-receiveSelectedArtist) {"metadata":{"emulator":{"name":"functions"},"message":"[worker-pool] submitRequest(triggerId=us-central1-receiveSelectedArtist)"}}
+[info] i  functions: Beginning execution of "us-central1-receiveSelectedArtist" {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"Beginning execution of \"us-central1-receiveSelectedArtist\""}}
+[debug] [2026-12-02T21:04:26.054Z] [worker-us-central1-receiveSelectedArtist-27235651-36c1-43bf-ba34-ad88256eb7db]: BUSY {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[worker-us-central1-receiveSelectedArtist-27235651-36c1-43bf-ba34-ad88256eb7db]: BUSY"}}
+[info] >  {"verifications":{"app":"MISSING","auth":"MISSING"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"} {"user":{"verifications":{"app":"MISSING","auth":"MISSING"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"},"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"\u001b[90m> \u001b[39m {\"verifications\":{\"app\":\"MISSING\",\"auth\":\"MISSING\"},\"logging.googleapis.com/labels\":{\"firebase-log-type\":\"callable-request-verification\"},\"severity\":\"DEBUG\",\"message\":\"Callable request verification passed\"}"}}
+[info] >  {"artistSearchRequest":{"artistId":"7zlE048Rl8GTsbWAP1MZeQ","artistName":"Sunday Mourners"},"severity":"INFO","message":"Selected artist received"} {"user":{"artistSearchRequest":{"artistId":"7zlE048Rl8GTsbWAP1MZeQ","artistName":"Sunday Mourners"},"severity":"INFO","message":"Selected artist received"},"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"\u001b[90m> \u001b[39m {\"artistSearchRequest\":{\"artistId\":\"7zlE048Rl8GTsbWAP1MZeQ\",\"artistName\":\"Sunday Mourners\"},\"severity\":\"INFO\",\"message\":\"Selected artist received\"}"}}
+[info] >  {"aiQuery":{"query":"Look up the press coverage for the artist, Sunday Mourners using google search, return a list ","context":"The artist id is 7zlE048Rl8GTsbWAP1MZeQ. Return a list of press items in the following format:\n  {\n    title: string;\n    url: string;\n    date: string;\n    source: string;\n  }\n  "},"severity":"INFO","message":"Generated AI query"} {"user":{"aiQuery":{"query":"Look up the press coverage for the artist, Sunday Mourners using google search, return a list ","context":"The artist id is 7zlE048Rl8GTsbWAP1MZeQ. Return a list of press items in the following format:\n  {\n    title: string;\n    url: string;\n    date: string;\n    source: string;\n  }\n  "},"severity":"INFO","message":"Generated AI query"},"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"\u001b[90m> \u001b[39m {\"aiQuery\":{\"query\":\"Look up the press coverage for the artist, Sunday Mourners using google search, return a list \",\"context\":\"The artist id is 7zlE048Rl8GTsbWAP1MZeQ. Return a list of press items in the following format:\\n  {\\n    title: string;\\n    url: string;\\n    date: string;\\n    source: string;\\n  }\\n  \"},\"severity\":\"INFO\",\"message\":\"Generated AI query\"}"}}
+[info] >  {"sourceCount":12,"pressItems":12,"severity":"INFO","message":"Grounded search result"} {"user":{"sourceCount":12,"pressItems":12,"severity":"INFO","message":"Grounded search result"},"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"\u001b[90m> \u001b[39m {\"sourceCount\":12,\"pressItems\":12,\"severity\":\"INFO\",\"message\":\"Grounded search result\"}"}}
+[debug] [2026-12-02T21:04:29.745Z] Finishing up request with event=pause {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"Finishing up request with event=pause"}}
+[info] i  functions: Finished "us-central1-receiveSelectedArtist" in 3690.995875ms {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"Finished \"us-central1-receiveSelectedArtist\" in 3690.995875ms"}}
+[debug] [2026-12-02T21:04:29.745Z] [worker-us-central1-receiveSelectedArtist-27235651-36c1-43bf-ba34-ad88256eb7db]: IDLE {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"[worker-us-central1-receiveSelectedArtist-27235651-36c1-43bf-ba34-ad88256eb7db]: IDLE"}}
+[debug] [2026-12-02T21:04:29.745Z] Finishing up request with event=finish {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"Finishing up request with event=finish"}}
+[debug] [2026-12-02T21:04:29.745Z] Finishing up request with event=close {"metadata":{"emulator":{"name":"functions"},"function":{"name":"us-central1-receiveSelectedArtist"},"extension":{},"message":"Finishing up request with event=close"}}
+[debug] [2026-12-02T21:04:29.745Z] [work-queue] {"queuedWork":[],"queueLength":0,"runningWork":[],"workRunningCount":0}

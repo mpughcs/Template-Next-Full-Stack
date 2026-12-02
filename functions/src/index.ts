@@ -7,7 +7,7 @@ import {
   IArtistSearchAIQuery,
   IGroundingSource,
 } from "./Types";
-import { getPressSearchModel } from "./firebaseClient";
+import { getGeminiClient, PRESS_SEARCH_MODEL } from "./firebaseClient";
 import { parsePressItemsFromGrounding } from "./parsePressItems";
 
 setGlobalOptions({ maxInstances: 10 });
@@ -28,7 +28,10 @@ export const receiveSelectedArtist = onCall(
     logger.info("Generated AI query", { aiQuery });
 
     const { text, renderedContent, sources, pressItems } = await queryPressItems(aiQuery);
-    logger.info("Grounded search result", { sourceCount: sources.length, pressItems: pressItems.length });
+    logger.info("Grounded search result", {
+      sourceCount: sources.length,
+      pressItems: pressItems.length,
+    });
 
     return {
       artistId,
@@ -58,18 +61,23 @@ const generateArtistSearchAIQuery = (
 });
 
 async function queryPressItems(aiQuery: IArtistSearchAIQuery) {
-  const model = getPressSearchModel();
-  const result = await model.generateContent(aiQuery.query);
-  const response = result.response;
+  const ai = getGeminiClient();
+  const response = await ai.models.generateContent({
+    model: PRESS_SEARCH_MODEL,
+    contents: aiQuery.query,
+    config: {
+      tools: [{ googleSearch: {} }],
+    },
+  });
 
-  const text = response.text();
+  const text = response.text ?? "";
   const groundingMetadata = response.candidates?.[0]?.groundingMetadata;
-  const renderedContent = groundingMetadata?.searchEntryPoint?.renderedContent ?? null;
+  const renderedContent =
+    groundingMetadata?.searchEntryPoint?.renderedContent ?? null;
   const pressItems = parsePressItemsFromGrounding(groundingMetadata);
 
   const sources: IGroundingSource[] = [];
-  const groundingChunks = groundingMetadata?.groundingChunks ?? [];
-  for (const chunk of groundingChunks) {
+  for (const chunk of groundingMetadata?.groundingChunks ?? []) {
     const title = chunk.web?.title;
     const uri = chunk.web?.uri;
     if (title && uri) {
